@@ -6,278 +6,108 @@
 <title>争上游</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html,body{
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-    background:#23155b;overflow-x:hidden;
-  }
+  html,body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#23155b;overflow-x:hidden}
   body{display:flex;justify-content:center;min-height:100vh}
-
   .stage-outer{width:100%;display:flex;justify-content:center}
-  .stage{
-    width:390px;
-    transform-origin:top center;
-    background:#23155b;
-    position:relative;
-    padding-bottom:20px;
-  }
-
-  .top-area{
-    position:relative;width:390px;height:355px;overflow:hidden;background:#23155b;
-  }
-  .top-area .bg{
-    position:absolute;left:0;top:0;width:390px;display:block;
-    user-select:none;pointer-events:none;
-  }
-
-  .history-entry{
-    position:absolute;right:10px;top:12px;z-index:8;
-    background:linear-gradient(180deg,#fffbe8,#ffe3a3);
-    border:2px solid rgb(253,194,63);border-radius:999px;
-    padding:5px 10px;font-size:10px;font-weight:900;color:#5a2f00;
-    cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.35);font-family:inherit;
-  }
+  .stage{width:390px;transform-origin:top center;background:#23155b;position:relative;padding-bottom:20px}
+  .top-area{position:relative;width:390px;height:355px;overflow:hidden;background:#23155b}
+  .top-area .bg{position:absolute;left:0;top:0;width:390px;display:block;user-select:none;pointer-events:none}
+  .history-entry{position:absolute;right:10px;top:12px;z-index:8;background:linear-gradient(180deg,#fffbe8,#ffe3a3);border:2px solid rgb(253,194,63);border-radius:999px;padding:5px 10px;font-size:10px;font-weight:900;color:#5a2f00;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.35);font-family:inherit}
   .history-entry:active{transform:translateY(1px)}
-
-  .av{
-    position:absolute;overflow:hidden;background:#f3e6d0;
-    display:grid;place-items:center;border-radius:8px;z-index:3;
-  }
+  .av{position:absolute;overflow:hidden;background:#f3e6d0;display:grid;place-items:center;border-radius:8px;z-index:3}
   .av img{width:100%;height:100%;object-fit:cover;display:block}
-  .av-first {left:170px; top:149px; width:48px; height:48px;}
-  .av-second{left:64px;  top:176px; width:41px; height:41px;}
-  .av-third {left:284px; top:175px; width:40px; height:40px;}
-
-  .nm{
-    position:absolute;transform:translate(-50%,-50%);
-    font-weight:900;white-space:nowrap;
-    text-shadow:0 1px 0 rgba(255,255,255,.8);
-    pointer-events:none;z-index:4;
-  }
-  .nm-first {left:192px; top:252px; font-size:12px; color:#5a2f00;}
-  .nm-second{left:79px;  top:264px; font-size:10px; color:#2f5a84;}
-  .nm-third {left:309px; top:264px; font-size:10px; color:#7a3d00;}
-
-  .rank-list{
-    width:390px;background:#23155b;padding:6px 8px 6px;
-    display:flex;flex-direction:column;gap:10px;
-  }
-  .row{
-    position:relative;height:62px;border-radius:13px;
-    background:linear-gradient(180deg,#fffdf7,#ffefdc);
-    box-shadow:0 3px 0 #d9b99a, 0 6px 12px rgba(0,0,0,.22), inset 0 1px 0 #fff;
-    display:flex;align-items:center;
-  }
-  .row .ribbon{position:absolute;left:14px;top:0;width:13px;height:24px;border-radius:0 0 6px 6px;}
-  .row.r1 .ribbon{background:#ff9f1c}
-  .row.r2 .ribbon{background:#5aa6e8}
-  .row.r3 .ribbon{background:#e07a2c}
-
-  .row .medal{
-    position:absolute;left:9px;top:50%;transform:translateY(-50%);
-    width:30px;height:30px;border-radius:50%;
-    display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;
-    border:1.5px solid #fff6dc;
-    box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 2px 4px rgba(0,0,0,.22);
-  }
+  .av-first{left:170px;top:149px;width:48px;height:48px}
+  .av-second{left:64px;top:176px;width:41px;height:41px}
+  .av-third{left:284px;top:175px;width:40px;height:40px}
+  .nm{position:absolute;transform:translate(-50%,-50%);font-weight:900;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.8);pointer-events:none;z-index:4}
+  .nm-first{left:192px;top:252px;font-size:12px;color:#5a2f00}
+  .nm-second{left:79px;top:264px;font-size:10px;color:#2f5a84}
+  .nm-third{left:309px;top:264px;font-size:10px;color:#7a3d00}
+  .rank-list{width:390px;background:#23155b;padding:6px 8px 6px;display:flex;flex-direction:column;gap:10px}
+  .row{position:relative;height:62px;border-radius:13px;background:linear-gradient(180deg,#fffdf7,#ffefdc);box-shadow:0 3px 0 #d9b99a,0 6px 12px rgba(0,0,0,.22),inset 0 1px 0 #fff;display:flex;align-items:center}
+  .row .ribbon{position:absolute;left:14px;top:0;width:13px;height:24px;border-radius:0 0 6px 6px}
+  .row.r1 .ribbon{background:#ff9f1c}.row.r2 .ribbon{background:#5aa6e8}.row.r3 .ribbon{background:#e07a2c}
+  .row .medal{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;border:1.5px solid #fff6dc;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 2px 4px rgba(0,0,0,.22)}
   .r1 .medal{background:radial-gradient(circle at 35% 30%,#ffe08a,#f5a623 70%,#c97a0a)}
   .r2 .medal{background:radial-gradient(circle at 35% 30%,#e3f2ff,#7bb8e8 70%,#4b86ba);color:#17476e}
   .r3 .medal{background:radial-gradient(circle at 35% 30%,#ffe0bd,#e08a3c 70%,#a85a16)}
-
-  .row .r-av{
-    position:absolute;left:50px;top:50%;transform:translateY(-50%);
-    width:42px;height:42px;border-radius:10px;object-fit:cover;
-    border:2px solid #ffd166;background:#2a2148;
-  }
-  .r2 .r-av{border-color:#9fd0f5}
-  .r3 .r-av{border-color:#ffb36b}
-
-  .row .info{
-    position:absolute;left:102px;top:50%;transform:translateY(-50%);
-    right:150px;
-  }
-  .row .tier-main{
-    font-size:15px;font-weight:900;color:#3a1c00;
-    white-space:nowrap;line-height:1.15;
-    display:flex;align-items:center;gap:5px;
-  }
-  .row .tier-sub{
-    font-size:11px;color:#7a5a32;margin-top:3px;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-
-  .streak-inline{
-    display:inline-flex;align-items:center;
-    font-size:13px;font-weight:900;line-height:1;
-    color:#ff6a00;white-space:nowrap;
-    text-shadow:0 1px 0 rgba(255,255,255,.6);
-  }
+  .row .r-av{position:absolute;left:50px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:10px;object-fit:cover;border:2px solid #ffd166;background:#2a2148}
+  .r2 .r-av{border-color:#9fd0f5}.r3 .r-av{border-color:#ffb36b}
+  .row .info{position:absolute;left:102px;top:50%;transform:translateY(-50%);right:150px}
+  .row .tier-main{font-size:15px;font-weight:900;color:#3a1c00;white-space:nowrap;line-height:1.15;display:flex;align-items:center;gap:5px}
+  .row .tier-sub{font-size:11px;color:#7a5a32;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .streak-inline{display:inline-flex;align-items:center;font-size:13px;font-weight:900;line-height:1;color:#ff6a00;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.6)}
   .streak-inline .fire{font-size:13px;line-height:1;margin-right:1px}
   .streak-inline .num{font-size:13px}
-
-  .row .score{
-    position:absolute;right:12px;top:50%;transform:translateY(-50%);
-    width:58px;height:44px;background:#fff6e6;border:1.5px solid #f3d7b0;border-radius:8px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-  }
+  .row .score{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:58px;height:44px;background:#fff6e6;border:1.5px solid #f3d7b0;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center}
   .row .score .lbl{font-size:8px;color:#222;font-weight:800;line-height:1}
   .row .score .val{font-size:19px;font-weight:900;color:#000;line-height:1.1;margin-top:1px}
-
-  .row .skill-box{
-    position:absolute;right:78px;top:50%;transform:translateY(-50%);
-    width:64px;height:40px;background:rgb(82,219,6);
-    border:1.5px solid #2e7d00;border-radius:8px;
-    display:flex;align-items:center;justify-content:center;
-    padding:2px 4px;text-align:center;
-  }
-  .row .skill-box .sk-val{
-    font-size:10px;color:rgb(50,44,38);font-weight:900;line-height:1.15;
-    overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
-  }
-
-  .record-card{
-    margin:10px 8px 0;
-    background:linear-gradient(180deg, rgb(84,26,218) 0%, rgb(69,13,197) 55%, rgb(52,8,158) 100%);
-    border:3px solid rgb(253,194,63);border-radius:16px;padding:12px 10px 11px;
-    box-shadow:0 6px 18px rgba(0,0,0,.42), inset 0 2px 0 rgba(255,255,255,.18), inset 0 -8px 12px rgba(0,0,0,.25);
-  }
-  .record-title{
-    font-size:12.5px;font-weight:900;color:#ffe07a;margin-bottom:9px;
-    display:flex;justify-content:space-between;align-items:center;
-    text-shadow:0 1px 2px rgba(0,0,0,.45);
-  }
+  .row .skill-box{position:absolute;right:78px;top:50%;transform:translateY(-50%);width:64px;height:40px;background:rgb(82,219,6);border:1.5px solid #2e7d00;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:2px 4px;text-align:center}
+  .row .skill-box .sk-val{font-size:10px;color:rgb(50,44,38);font-weight:900;line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .record-card{margin:10px 8px 0;background:linear-gradient(180deg,rgb(84,26,218) 0%,rgb(69,13,197) 55%,rgb(52,8,158) 100%);border:3px solid rgb(253,194,63);border-radius:16px;padding:12px 10px 11px;box-shadow:0 6px 18px rgba(0,0,0,.42),inset 0 2px 0 rgba(255,255,255,.18),inset 0 -8px 12px rgba(0,0,0,.25)}
+  .record-title{font-size:12.5px;font-weight:900;color:#ffe07a;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;text-shadow:0 1px 2px rgba(0,0,0,.45)}
   .record-title span{font-size:9px;color:#cdbcff;font-weight:600}
-
-  .picked-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;}
-  .slot{
-    background:rgba(255,255,255,.09);border:1.5px solid rgba(253,194,63,.55);
-    border-radius:10px;padding:6px 4px;text-align:center;min-height:46px;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
-  }
+  .picked-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+  .slot{background:rgba(255,255,255,.09);border:1.5px solid rgba(253,194,63,.55);border-radius:10px;padding:6px 4px;text-align:center;min-height:46px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
   .slot .s-r{font-size:9px;font-weight:900;color:rgb(253,194,63);margin-bottom:3px}
   .slot .s-n{font-size:11.5px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .slot.empty .s-n{color:#b7a4ea;font-weight:500}
-
-  .player-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;}
-  .p-btn{
-    padding:10px 4px;border-radius:10px;cursor:pointer;font-family:inherit;
-    background:linear-gradient(180deg,#fffbe8,#ffe3a3);
-    border:2px solid rgb(253,194,63);color:#5a2f00;
-    font-size:12.5px;font-weight:900;text-align:center;
-    box-shadow:0 3px 0 #c88a1d, 0 4px 8px rgba(0,0,0,.25);transition:.15s;
-  }
+  .player-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+  .p-btn{padding:10px 4px;border-radius:10px;cursor:pointer;font-family:inherit;background:linear-gradient(180deg,#fffbe8,#ffe3a3);border:2px solid rgb(253,194,63);color:#5a2f00;font-size:12.5px;font-weight:900;text-align:center;box-shadow:0 3px 0 #c88a1d,0 4px 8px rgba(0,0,0,.25);transition:.15s}
   .p-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #c88a1d}
-  .p-btn:disabled{opacity:.42;cursor:not-allowed;background:rgba(255,255,255,.12);color:#c3b2f2;border-color:rgba(253,194,63,.25);box-shadow:none;}
-
+  .p-btn:disabled{opacity:.42;cursor:not-allowed;background:rgba(255,255,255,.12);color:#c3b2f2;border-color:rgba(253,194,63,.25);box-shadow:none}
   .record-actions{display:flex;gap:5px}
-  .btn-main{
-    flex:1;border:0;border-radius:10px;padding:10px 4px;cursor:pointer;font-family:inherit;
-    background:linear-gradient(135deg,#ffe07a,rgb(253,194,63));color:#3a2200;
-    font-size:12.5px;font-weight:900;box-shadow:0 3px 0 #b97b12, 0 5px 10px rgba(0,0,0,.28);
-  }
-  .btn-main:disabled{background:rgba(255,255,255,.14);color:#c3b2f2;box-shadow:none;cursor:not-allowed;}
-  .btn-ghost{
-    padding:10px 8px;border-radius:10px;border:1.5px solid rgba(253,194,63,.65);
-    background:rgba(255,255,255,.1);color:#ffe9a6;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;
-  }
+  .btn-main{flex:1;border:0;border-radius:10px;padding:10px 4px;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#ffe07a,rgb(253,194,63));color:#3a2200;font-size:12.5px;font-weight:900;box-shadow:0 3px 0 #b97b12,0 5px 10px rgba(0,0,0,.28)}
+  .btn-main:disabled{background:rgba(255,255,255,.14);color:#c3b2f2;box-shadow:none;cursor:not-allowed}
+  .btn-ghost{padding:10px 8px;border-radius:10px;border:1.5px solid rgba(253,194,63,.65);background:rgba(255,255,255,.1);color:#ffe9a6;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
   .btn-ghost:active{background:rgba(255,255,255,.18)}
-  .btn-newseason{border-color:#ff9f1c;color:#ffe0b3;background:rgba(255,120,20,.22);}
-
-  .history-page{
-    position:fixed;inset:0;background:#1a1044;z-index:80;
-    display:none;flex-direction:column;align-items:center;
-    padding:18px 14px 30px;overflow-y:auto;
-  }
+  .btn-newseason{border-color:#ff9f1c;color:#ffe0b3;background:rgba(255,120,20,.22)}
+  .history-page{position:fixed;inset:0;background:#1a1044;z-index:80;display:none;flex-direction:column;align-items:center;padding:18px 14px 30px;overflow-y:auto}
   .history-page.show{display:flex}
   .history-inner{width:100%;max-width:390px}
-  .history-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
-  .history-title{font-size:16px;font-weight:900;color:#ffe07a;text-shadow:0 2px 4px rgba(0,0,0,.45);}
-  .back-btn{
-    border:1.5px solid rgba(253,194,63,.7);background:rgba(255,255,255,.1);color:#ffe9a6;
-    border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit;
-  }
-  .season-card{
-    background:linear-gradient(180deg,rgb(84,26,218),rgb(52,8,158));
-    border:2.5px solid rgb(253,194,63);border-radius:14px;padding:12px;margin-bottom:12px;
-    box-shadow:0 6px 14px rgba(0,0,0,.35);
-  }
-  .season-name{
-    font-size:13px;font-weight:900;color:#ffe07a;margin-bottom:6px;
-    display:flex;justify-content:space-between;align-items:center;
-  }
+  .history-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .history-title{font-size:16px;font-weight:900;color:#ffe07a;text-shadow:0 2px 4px rgba(0,0,0,.45)}
+  .back-btn{border:1.5px solid rgba(253,194,63,.7);background:rgba(255,255,255,.1);color:#ffe9a6;border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
+  .season-card{background:linear-gradient(180deg,rgb(84,26,218),rgb(52,8,158));border:2.5px solid rgb(253,194,63);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+  .season-name{font-size:13px;font-weight:900;color:#ffe07a;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
   .season-name span{font-size:9px;color:#cdbcff;font-weight:600}
-  .season-times{
-    font-size:9.5px;color:#cdbcff;margin-bottom:8px;line-height:1.5;
-    background:rgba(0,0,0,.18);border-radius:8px;padding:5px 8px;
-  }
+  .season-times{font-size:9.5px;color:#cdbcff;margin-bottom:8px;line-height:1.5;background:rgba(0,0,0,.18);border-radius:8px;padding:5px 8px}
   .season-times b{color:#ffe07a;font-weight:700}
-  .season-player{
-    display:flex;justify-content:space-between;align-items:center;
-    padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1);
-    font-size:11px;color:#f6f1e6;
-  }
+  .season-player{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:11px;color:#f6f1e6}
   .season-player:last-child{border-bottom:0}
   .season-player .sp-left{display:flex;flex-direction:column;gap:2px}
   .season-player .sp-name{font-weight:900;color:#fff}
   .season-player .sp-win{font-size:9px;color:#cdbcff}
   .season-player b{color:#ffe07a;font-size:12px}
   .history-empty{text-align:center;color:#b7a4ea;font-size:12px;padding:40px 0}
-
-  .season-del{
-    margin-top:10px;width:100%;border:1.5px solid rgba(255,90,90,.75);
-    background:rgba(255,60,60,.16);color:#ffb3b3;border-radius:8px;
-    padding:7px 8px;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit;
-  }
+  .season-del{margin-top:10px;width:100%;border:1.5px solid rgba(255,90,90,.75);background:rgba(255,60,60,.16);color:#ffb3b3;border-radius:8px;padding:7px 8px;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit}
   .season-del:active{background:rgba(255,60,60,.32)}
-
-  #sync-tip{
-    position:fixed;left:50%;top:8px;transform:translateX(-50%);
-    background:rgba(0,0,0,.55);color:#ffe9a6;font-size:10px;font-weight:700;
-    padding:4px 10px;border-radius:999px;z-index:99;
-    opacity:0;transition:.25s;pointer-events:none;
-  }
-  #sync-tip.show{opacity:1}
-
-  #toast{
-    position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(12px);
-    background:#3a2406;border:1px solid rgb(253,194,63);color:#ffe9a6;
-    padding:8px 14px;border-radius:10px;font-size:11px;font-weight:700;
-    opacity:0;pointer-events:none;transition:.25s;z-index:99;
-  }
+  #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(12px);background:#3a2406;border:1px solid rgb(253,194,63);color:#ffe9a6;padding:8px 14px;border-radius:10px;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:99}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 <div class="stage-outer">
   <div class="stage" id="stage">
-
     <div class="top-area">
       <img class="bg" src="上部背景.jpg" alt="背景">
       <button class="history-entry" id="historyEntry">赛季历史</button>
-
       <div class="av av-second"><img id="avSecond" src="coco.jpg" alt="Coco"></div>
       <div class="av av-first"><img id="avFirst" src="jamie.jpg" alt="Jamie"></div>
       <div class="av av-third"><img id="avThird" src="vincent.jpg" alt="Vincent"></div>
-
       <div class="nm nm-second" id="nmSecond">Coco</div>
       <div class="nm nm-first" id="nmFirst">Jamie</div>
       <div class="nm nm-third" id="nmThird">Vincent</div>
     </div>
-
     <div class="rank-list" id="rankList"></div>
-
     <div class="record-card">
-      <div class="record-title">
-        本局记录本 <span>点下方名字，按顺序自动排 1→2→3</span>
-      </div>
-
+      <div class="record-title">本局记录本 <span>点下方名字，按顺序自动排 1→2→3</span></div>
       <div class="picked-slots" id="pickedSlots">
         <div class="slot empty"><div class="s-r">第1名</div><div class="s-n">待选</div></div>
         <div class="slot empty"><div class="s-r">第2名</div><div class="s-n">待选</div></div>
         <div class="slot empty"><div class="s-r">第3名</div><div class="s-n">待选</div></div>
       </div>
-
       <div class="player-picker" id="playerPicker"></div>
-
       <div class="record-actions">
         <button class="btn-main" id="recordBtn" disabled>记录本局</button>
         <button class="btn-ghost" id="clearBtn">清空</button>
@@ -285,10 +115,8 @@
         <button class="btn-ghost btn-newseason" id="newSeasonBtn">新赛季</button>
       </div>
     </div>
-
   </div>
 </div>
-
 <div class="history-page" id="historyPage">
   <div class="history-inner">
     <div class="history-head">
@@ -298,171 +126,104 @@
     <div id="historyList"></div>
   </div>
 </div>
-
 <div id="toast"></div>
-<div id="sync-tip"></div>
-
 <script>
-const API = 'https://zsy-api.vhenhui.workers.dev/data';
-
-const TIERS = [
-  { name:'倔强青铜', min:0,  skill:'扔两张牌' },
-  { name:'秩序白银', min:20, skill:'看别人牌' },
-  { name:'荣耀黄金', min:30, skill:'换别人1张牌' },
-  { name:'尊贵铂金', min:40, skill:'四张炸弹换全部手牌' },
-  { name:'永恒钻石', min:50, skill:'必有花牌' },
-  { name:'至尊星耀', min:60, skill:'三带一多出一张' },
-  { name:'最强王者', min:70, skill:'不能被碰' },
-  { name:'荣耀王者', min:80, skill:'无（满级）' },
+const API='https://zsy-api.vhenhui.workers.dev/data';
+const TIERS=[
+  {name:'倔强青铜',min:0,skill:'扔两张牌'},
+  {name:'秩序白银',min:20,skill:'看别人牌'},
+  {name:'荣耀黄金',min:30,skill:'换别人1张牌'},
+  {name:'尊贵铂金',min:40,skill:'四张炸弹换全部手牌'},
+  {name:'永恒钻石',min:50,skill:'必有花牌'},
+  {name:'至尊星耀',min:60,skill:'三带一多出一张'},
+  {name:'最强王者',min:70,skill:'不能被碰'},
+  {name:'荣耀王者',min:80,skill:'无（满级）'}
 ];
-function getTier(pts){ let t=TIERS[0]; for(const x of TIERS) if(pts>=x.min) t=x; return t; }
-function getNextTier(pts){ for(const x of TIERS) if(pts<x.min) return x; return null; }
-
-const STORE_KEY = 'zsy-players-v12';
-const HISTORY_KEY = 'zsy-seasons-v4';
-const STREAK_TARGET = 3;
-
-let players = defaultPlayers();
-let seasons = [];
-let chosen = [null, null, null];
-
+function getTier(p){let t=TIERS[0];for(const x of TIERS)if(p>=x.min)t=x;return t}
+function getNextTier(p){for(const x of TIERS)if(p<x.min)return x;return null}
+const STREAK_TARGET=3;
+let players=defaultPlayers();
+let seasons=[];
+let chosen=[null,null,null];
 function defaultPlayers(){
-  return [
-    { id:'jamie',   name:'Jamie',   pts:52, avatar:'jamie.jpg'   },
-    { id:'coco',    name:'Coco',    pts:41, avatar:'coco.jpg'    },
-    { id:'vincent', name:'Vincent', pts:35, avatar:'vincent.jpg' },
+  return[
+    {id:'jamie',name:'Jamie',pts:52,avatar:'jamie.jpg'},
+    {id:'coco',name:'Coco',pts:41,avatar:'coco.jpg'},
+    {id:'vincent',name:'Vincent',pts:35,avatar:'vincent.jpg'}
   ];
 }
-function emptyStats(){ return { jamie:{wins:0,games:0}, coco:{wins:0,games:0}, vincent:{wins:0,games:0} }; }
-function emptyStreak(){ return { jamie:0, coco:0, vincent:0 }; }
+function emptyStats(){return{jamie:{wins:0,games:0},coco:{wins:0,games:0},vincent:{wins:0,games:0}}}
+function emptyStreak(){return{jamie:0,coco:0,vincent:0}}
+function nowStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function fallbackAvatar(n){const c=(n||'?').slice(0,1).toUpperCase();const s=`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#2a2148"/><text x="50%" y="56%" font-size="50" fill="#ffe9a6" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-weight="bold">${c}</text></svg>`;return'data:image/svg+xml;utf8,'+encodeURIComponent(s)}
 
-function loadLocalPlayers(){
-  try{
-    const raw = localStorage.getItem(STORE_KEY);
-    if(raw){ const d = JSON.parse(raw); if(Array.isArray(d) && d.length===3) return d; }
-  }catch(e){}
-  return null;
-}
-function loadLocalSeasons(){
-  try{
-    const raw = localStorage.getItem(HISTORY_KEY);
-    if(raw){ const d = JSON.parse(raw); if(Array.isArray(d)) return d; }
-  }catch(e){}
-  return null;
-}
-
-function saveLocal(){
-  try{
-    localStorage.setItem(STORE_KEY, JSON.stringify(players));
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(seasons));
-  }catch(e){}
-}
-
-function nowStr(){
-  const d=new Date();
-  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+
-    String(d.getDate()).padStart(2,'0')+' '+
-    String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-}
-
-function fallbackAvatar(name){
-  const ch=(name||'?').slice(0,1).toUpperCase();
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120">
-    <rect width="120" height="120" fill="#2a2148"/>
-    <text x="50%" y="56%" font-size="50" fill="#ffe9a6" text-anchor="middle"
-          dominant-baseline="middle" font-family="sans-serif" font-weight="bold">${ch}</text>
-  </svg>`;
-  return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
-}
-
-function ensureSeasonMeta(){
-  if(!Array.isArray(seasons)) seasons = [];
+function normalize(){
+  if(!Array.isArray(players)||players.length!==3) players=defaultPlayers();
+  if(!Array.isArray(seasons)) seasons=[];
   if(!seasons._meta){
-    seasons._meta={ seasonNo:1, startTime:nowStr(), stats:emptyStats(), streak:emptyStreak() };
+    seasons._meta={seasonNo:1,startTime:nowStr(),stats:emptyStats(),streak:emptyStreak()};
   }
-  if(typeof seasons._meta.seasonNo !== 'number'){
-    let maxNo = 0;
-    seasons.forEach(s=>{
-      const m = /^S(\d+)/.exec(s.name || '');
-      if(m) maxNo = Math.max(maxNo, parseInt(m[1],10));
-    });
-    seasons._meta.seasonNo = maxNo + 1;
+  if(typeof seasons._meta.seasonNo!=='number'){
+    let maxNo=0;
+    seasons.forEach(s=>{const m=/^S(\d+)/.exec(s.name||'');if(m)maxNo=Math.max(maxNo,parseInt(m[1],10))});
+    seasons._meta.seasonNo=maxNo+1;
   }
   if(!seasons._meta.stats) seasons._meta.stats=emptyStats();
   if(!seasons._meta.streak) seasons._meta.streak=emptyStreak();
+  ['jamie','coco','vincent'].forEach(id=>{
+    if(!seasons._meta.stats[id]) seasons._meta.stats[id]={wins:0,games:0};
+    if(typeof seasons._meta.streak[id]!=='number') seasons._meta.streak[id]=0;
+  });
 }
+function saveLocal(){try{localStorage.setItem('zsy-players-v12',JSON.stringify(players));localStorage.setItem('zsy-seasons-v4',JSON.stringify(seasons))}catch(e){}}
 
-function currentSeasonName(){
-  return 'S' + seasons._meta.seasonNo;
-}
-
-function renderTop(sorted){
-  const [first,second,third]=sorted;
-  setTopImg('avFirst',first); setTopImg('avSecond',second); setTopImg('avThird',third);
-  document.getElementById('nmFirst').textContent=first.name;
-  document.getElementById('nmSecond').textContent=second.name;
-  document.getElementById('nmThird').textContent=third.name;
+function renderTop(a){
+  const[f,s,t]=a;
+  setTopImg('avFirst',f);setTopImg('avSecond',s);setTopImg('avThird',t);
+  document.getElementById('nmFirst').textContent=f.name;
+  document.getElementById('nmSecond').textContent=s.name;
+  document.getElementById('nmThird').textContent=t.name;
 }
 function setTopImg(id,p){
   const img=document.getElementById(id);
-  img.onerror=function(){ this.onerror=null; this.src=fallbackAvatar(p.name); };
-  img.src=p.avatar; img.alt=p.name;
+  img.onerror=function(){this.onerror=null;this.src=fallbackAvatar(p.name)};
+  img.src=p.avatar;img.alt=p.name;
 }
-
-function renderList(sorted){
-  const box=document.getElementById('rankList'); box.innerHTML='';
+function renderList(a){
+  const box=document.getElementById('rankList');box.innerHTML='';
   const meta=seasons._meta;
-  sorted.forEach((p,i)=>{
-    const rank=i+1, tier=getTier(p.pts), next=getNextTier(p.pts);
+  a.forEach((p,i)=>{
+    const rank=i+1,tier=getTier(p.pts),next=getNextTier(p.pts);
     const diff=next?(next.min-p.pts):0;
     const subText=next?`距${next.name}还差 ${diff} 分`:'已达最高段位';
-
     const streak=meta.streak[p.id]||0;
-    const streakHTML=(streak>=1)
-      ? `<span class="streak-inline"><span class="fire">🔥</span><span class="num">×${streak}</span></span>`
-      : '';
-
-    const skillBoxHTML=(rank===3)?`<div class="skill-box"><div class="sk-val">${tier.skill}</div></div>`:'';
-    const row=document.createElement('div');
-    row.className='row r'+rank;
-    row.innerHTML=`
-      <div class="ribbon"></div>
-      <div class="medal">${rank}</div>
-      <img class="r-av" alt="">
-      <div class="info">
-        <div class="tier-main">${tier.name}${streakHTML}</div>
-        <div class="tier-sub">${subText}</div>
-      </div>
-      ${skillBoxHTML}
-      <div class="score">
-        <div class="lbl">Score</div>
-        <div class="val">${p.pts}</div>
-      </div>`;
+    const streakHTML=streak>=1?`<span class="streak-inline"><span class="fire">🔥</span><span class="num">×${streak}</span></span>`:'';
+    const skillBoxHTML=rank===3?`<div class="skill-box"><div class="sk-val">${tier.skill}</div></div>`:'';
+    const row=document.createElement('div');row.className='row r'+rank;
+    row.innerHTML=`<div class="ribbon"></div><div class="medal">${rank}</div><img class="r-av" alt=""><div class="info"><div class="tier-main">${tier.name}${streakHTML}</div><div class="tier-sub">${subText}</div></div>${skillBoxHTML}<div class="score"><div class="lbl">Score</div><div class="val">${p.pts}</div></div>`;
     const img=row.querySelector('img');
-    img.onerror=function(){ this.onerror=null; this.src=fallbackAvatar(p.name); };
-    img.src=p.avatar; img.alt=p.name;
+    img.onerror=function(){this.onerror=null;this.src=fallbackAvatar(p.name)};
+    img.src=p.avatar;img.alt=p.name;
     box.appendChild(row);
   });
 }
-
 function renderPicker(){
   const slots=document.querySelectorAll('#pickedSlots .slot');
   slots.forEach((slot,idx)=>{
-    const pid=chosen[idx], p=players.find(x=>x.id===pid);
+    const pid=chosen[idx],p=players.find(x=>x.id===pid);
     const nameEl=slot.querySelector('.s-n');
-    if(p){ slot.classList.remove('empty'); nameEl.textContent=p.name; }
-    else{ slot.classList.add('empty'); nameEl.textContent='待选'; }
+    if(p){slot.classList.remove('empty');nameEl.textContent=p.name}
+    else{slot.classList.add('empty');nameEl.textContent='待选'}
   });
-  const box=document.getElementById('playerPicker'); box.innerHTML='';
+  const box=document.getElementById('playerPicker');box.innerHTML='';
   players.forEach(p=>{
     const usedIdx=chosen.indexOf(p.id);
     const btn=document.createElement('button');
-    btn.className='p-btn'; btn.type='button';
-    btn.disabled=usedIdx>-1; btn.textContent=p.name;
+    btn.className='p-btn';btn.type='button';btn.disabled=usedIdx>-1;btn.textContent=p.name;
     btn.addEventListener('click',()=>{
-      if(chosen.indexOf(p.id)>-1) return;
+      if(chosen.indexOf(p.id)>-1)return;
       const emptyIdx=chosen.findIndex(x=>x===null);
-      if(emptyIdx===-1) return;
+      if(emptyIdx===-1)return;
       chosen[emptyIdx]=p.id;
       renderPicker();
       document.getElementById('recordBtn').disabled=chosen.some(x=>x===null);
@@ -471,175 +232,135 @@ function renderPicker(){
   });
   document.getElementById('recordBtn').disabled=chosen.some(x=>x===null);
 }
-
 function renderAll(){
+  normalize();
   const sorted=players.slice().sort((a,b)=>b.pts-a.pts);
-  renderTop(sorted); renderList(sorted); renderPicker();
+  renderTop(sorted);renderList(sorted);renderPicker();
 }
 
-/* ================= 云端同步 ================= */
-function payload(){
-  return {
-    players,
-    seasons: Array.isArray(seasons) ? seasons : [],
-    meta: seasons._meta
-  };
-}
-function applyPayload(data){
-  if(!data) return false;
-  if(Array.isArray(data.players) && data.players.length === 3) players = data.players;
-  if(Array.isArray(data.seasons)) seasons = data.seasons;
-  if(data.meta) seasons._meta = data.meta;
-  ensureSeasonMeta();
-  return true;
-}
+function payload(){return{players,seasons:Array.isArray(seasons)?seasons:[],meta:seasons._meta}}
 async function cloudLoad(){
   try{
-    const res = await fetch(API, { cache:'no-store' });
-    if(!res.ok) throw new Error('http ' + res.status);
-    const data = await res.json();
-    if(data && data.players){
-      applyPayload(data);
-      saveLocal();
-      renderAll();
+    const res=await fetch(API,{cache:'no-store'});
+    if(!res.ok)throw new Error('http '+res.status);
+    const data=await res.json();
+    if(data&&Array.isArray(data.players)&&data.players.length===3){
+      players=data.players;
+      if(Array.isArray(data.seasons))seasons=data.seasons;
+      if(data.meta)seasons._meta=data.meta;
+      normalize();saveLocal();renderAll();
       return true;
     }
     return false;
-  }catch(e){
-    return false;
-  }
+  }catch(e){return false}
 }
-let syncing = false;
+let syncing=false;
 async function cloudSave(){
-  if(syncing) return;
-  syncing = true;
-  saveLocal();
+  if(syncing)return;syncing=true;saveLocal();
   try{
-    await fetch(API, {
-      method:'POST',
-      headers:{ 'Content-Type':'application/json' },
-      body: JSON.stringify(payload())
-    });
-    showSyncTip('已同步到云端');
+    await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())});
+    toast('已同步到云端');
   }catch(e){
-    showSyncTip('云端同步失败，已存本地');
-  }finally{
-    syncing = false;
-  }
-}
-function showSyncTip(msg){
-  const el = document.getElementById('sync-tip');
-  if(!el) return;
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(showSyncTip._t);
-  showSyncTip._t = setTimeout(()=>el.classList.remove('show'), 1500);
+    toast('云端同步失败，已存本地');
+  }finally{syncing=false}
 }
 
-/* ================= 记录本局 ================= */
 function recordGame(){
-  if(chosen.some(x=>x===null)) return;
-  const meta=seasons._meta;
-  const winnerId=chosen[0];
-
-  players.forEach(p=>{
-    if(p.id===winnerId) meta.streak[p.id]=(meta.streak[p.id]||0)+1;
-    else meta.streak[p.id]=0;
-  });
+  if(chosen.some(x=>x===null))return;
+  normalize();
+  const meta=seasons._meta,winnerId=chosen[0];
+  players.forEach(p=>{if(p.id===winnerId)meta.streak[p.id]=(meta.streak[p.id]||0)+1;else meta.streak[p.id]=0});
   const winnerStreak=meta.streak[winnerId]||0;
   const streakHit=winnerStreak>=STREAK_TARGET;
-
-  players.forEach(p=>{ const st=meta.stats[p.id]; if(st) st.games+=1; });
+  players.forEach(p=>{const st=meta.stats[p.id];if(st)st.games+=1});
   const winner=players.find(p=>p.id===winnerId);
-  if(winner){ const st=meta.stats[winner.id]; if(st) st.wins+=1; }
-
+  if(winner){const st=meta.stats[winner.id];if(st)st.wins+=1}
   const gains=[3,2,1];
   chosen.forEach((pid,idx)=>{
-    const p=players.find(x=>x.id===pid);
-    if(!p) return;
+    const p=players.find(x=>x.id===pid);if(!p)return;
     p.pts+=gains[idx];
-    if(idx===0 && streakHit) p.pts+=1;
+    if(idx===0&&streakHit)p.pts+=1;
   });
-
   chosen=[null,null,null];
-  renderAll();
-  cloudSave();
+  renderAll();cloudSave();
   toast(streakHit?`已记录：第1 +4（连胜 ${winnerStreak} 把）`:'已记录：第1 +3 / 第2 +2 / 第3 +1');
 }
 document.getElementById('recordBtn').addEventListener('click',recordGame);
-document.getElementById('clearBtn').addEventListener('click',()=>{ chosen=[null,null,null]; renderPicker(); });
+document.getElementById('clearBtn').addEventListener('click',()=>{chosen=[null,null,null];renderPicker()});
 document.getElementById('resetBtn').addEventListener('click',()=>{
-  if(!confirm('重置为默认积分 52/41/35？')) return;
+  if(!confirm('重置为默认积分 52/41/35？'))return;
   players=defaultPlayers();
+  normalize();
   seasons._meta.streak=emptyStreak();
   chosen=[null,null,null];
-  renderAll();
-  cloudSave();
-  toast('已重置');
+  renderAll();cloudSave();
 });
-
-/* ================= 新赛季 ================= */
 document.getElementById('newSeasonBtn').addEventListener('click',()=>{
+  normalize();
   const meta=seasons._meta;
-  const curName=currentSeasonName();
+  const curName='S'+meta.seasonNo;
   const nextName='S'+(meta.seasonNo+1);
-  if(!confirm(`结束 ${curName} 并开启 ${nextName}？\n当前积分、胜率会存入赛季历史，然后全部清零。`)) return;
-
+  if(!confirm(`结束 ${curName} 并开启 ${nextName}？\n当前积分、胜率会存入赛季历史，然后全部清零。`))return;
   const endTime=nowStr();
   const recordPlayers=players.map(p=>{
     const st=meta.stats[p.id]||{wins:0,games:0};
     const winRate=st.games>0?Math.round(st.wins/st.games*100):0;
-    return { id:p.id, name:p.name, pts:p.pts, wins:st.wins, games:st.games, winRate };
+    return{id:p.id,name:p.name,pts:p.pts,wins:st.wins,games:st.games,winRate};
   });
-
   const arrPart=Array.isArray(seasons)?seasons:[];
-  arrPart.unshift({ name:curName, startTime:meta.startTime, endTime, players:recordPlayers });
-
+  arrPart.unshift({name:curName,startTime:meta.startTime,endTime,players:recordPlayers});
   seasons=arrPart;
-  seasons._meta={
-    seasonNo: meta.seasonNo + 1,
-    startTime: endTime,
-    stats: emptyStats(),
-    streak: emptyStreak()
-  };
-
+  seasons._meta={seasonNo:meta.seasonNo+1,startTime:endTime,stats:emptyStats(),streak:emptyStreak()};
   players=players.map(p=>Object.assign({},p,{pts:0}));
   chosen=[null,null,null];
-  renderAll();
-  cloudSave();
+  renderAll();cloudSave();
   toast(`已保存 ${curName}，开启 ${nextName}`);
 });
-
-/* ================= 历史页 ================= */
 function renderHistory(){
-  const box=document.getElementById('historyList'); box.innerHTML='';
+  const box=document.getElementById('historyList');box.innerHTML='';
   const list=Array.isArray(seasons)?seasons:[];
   if(list.length===0){
     box.innerHTML='<div class="history-empty">还没有已结束的赛季，点「新赛季」后会在这里看到记录。</div>';
     return;
   }
   list.forEach((s,sIndex)=>{
-    const card=document.createElement('div'); card.className='season-card';
-    const sortedP=s.players.slice().sort((a,b)=>b.pts-a.pts);
+    const card=document.createElement('div');card.className='season-card';
+    const sortedP=(s.players||[]).slice().sort((a,b)=>b.pts-a.pts);
     const rows=sortedP.map(p=>{
-      const w=p.wins||0, g=p.games||0;
+      const w=p.wins||0,g=p.games||0;
       const rate=(typeof p.winRate==='number')?p.winRate:(g>0?Math.round(w/g*100):0);
-      return `<div class="season-player">
-        <div class="sp-left">
-          <span class="sp-name">${p.name}</span>
-          <span class="sp-win">胜率 ${rate}% · 冠军 ${w}/${g} 局</span>
-        </div>
-        <b>${p.pts} 分</b>
-      </div>`;
+      return `<div class="season-player"><div class="sp-left"><span class="sp-name">${p.name}</span><span class="sp-win">胜率 ${rate}% · 冠军 ${w}/${g} 局</span></div><b>${p.pts} 分</b></div>`;
     }).join('');
-    card.innerHTML=`
-      <div class="season-name">${s.name} 赛季<span>已结束</span></div>
-      <div class="season-times">
-        开始：<b>${s.startTime||'—'}</b><br>结束：<b>${s.endTime||'—'}</b>
-      </div>
-      ${rows}
-      <button class="season-del" type="button">删除这个赛季</button>`;
+    card.innerHTML=`<div class="season-name">${s.name} 赛季<span>已结束</span></div><div class="season-times">开始：<b>${s.startTime||'—'}</b><br>结束：<b>${s.endTime||'—'}</b></div>${rows}<button class="season-del" type="button">删除这个赛季</button>`;
     card.querySelector('.season-del').addEventListener('click',()=>{
-      if(!confirm(`确定删除 ${s.name} 赛季的记录？此操作不可恢复。`)) return;
+      if(!confirm(`确定删除 ${s.name} 赛季的记录？此操作不可恢复。`))return;
       seasons.splice(sIndex,1);
-      renderHistory();
+      renderHistory();cloudSave();
+      toast(`已删除 ${s.name}`);
+    });
+    box.appendChild(card);
+  });
+}
+document.getElementById('historyEntry').addEventListener('click',()=>{renderHistory();document.getElementById('historyPage').classList.add('show')});
+document.getElementById('backBtn').addEventListener('click',()=>{document.getElementById('historyPage').classList.remove('show')});
+function fitStage(){
+  const stage=document.getElementById('stage');
+  const vw=Math.min(window.innerWidth,390),scale=vw/390;
+  stage.style.transform=`scale(${scale})`;
+  document.querySelector('.stage-outer').style.height=(stage.offsetHeight*scale)+'px';
+}
+window.addEventListener('resize',fitStage);
+window.addEventListener('load',fitStage);
+function toast(msg){
+  const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');
+  clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),2000);
+}
+(async()=>{
+  renderAll();
+  await cloudLoad();
+  renderAll();
+  fitStage();
+})();
+</script>
+</body>
+</html>
