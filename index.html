@@ -229,6 +229,14 @@
   }
   .season-del:active{background:rgba(255,60,60,.32)}
 
+  #sync-tip{
+    position:fixed;left:50%;top:8px;transform:translateX(-50%);
+    background:rgba(0,0,0,.55);color:#ffe9a6;font-size:10px;font-weight:700;
+    padding:4px 10px;border-radius:999px;z-index:99;
+    opacity:0;transition:.25s;pointer-events:none;
+  }
+  #sync-tip.show{opacity:1}
+
   #toast{
     position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(12px);
     background:#3a2406;border:1px solid rgb(253,194,63);color:#ffe9a6;
@@ -292,8 +300,11 @@
 </div>
 
 <div id="toast"></div>
+<div id="sync-tip"></div>
 
 <script>
+const API = 'https://zsy-api.vhenhui.workers.dev/data';
+
 const TIERS = [
   { name:'倔强青铜', min:0,  skill:'扔两张牌' },
   { name:'秩序白银', min:20, skill:'看别人牌' },
@@ -311,8 +322,8 @@ const STORE_KEY = 'zsy-players-v12';
 const HISTORY_KEY = 'zsy-seasons-v4';
 const STREAK_TARGET = 3;
 
-let players = loadPlayers();
-let seasons = loadSeasons();
+let players = defaultPlayers();
+let seasons = [];
 let chosen = [null, null, null];
 
 function defaultPlayers(){
@@ -322,27 +333,36 @@ function defaultPlayers(){
     { id:'vincent', name:'Vincent', pts:35, avatar:'vincent.jpg' },
   ];
 }
-function loadPlayers(){
+function emptyStats(){ return { jamie:{wins:0,games:0}, coco:{wins:0,games:0}, vincent:{wins:0,games:0} }; }
+function emptyStreak(){ return { jamie:0, coco:0, vincent:0 }; }
+
+function loadLocalPlayers(){
   try{
     const raw = localStorage.getItem(STORE_KEY);
     if(raw){ const d = JSON.parse(raw); if(Array.isArray(d) && d.length===3) return d; }
   }catch(e){}
-  return defaultPlayers();
+  return null;
 }
-function savePlayers(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(players)); }catch(e){} }
-
-function loadSeasons(){
+function loadLocalSeasons(){
   try{
     const raw = localStorage.getItem(HISTORY_KEY);
-    if(raw){
-      const d = JSON.parse(raw);
-      if(Array.isArray(d)) return d;
-    }
+    if(raw){ const d = JSON.parse(raw); if(Array.isArray(d)) return d; }
   }catch(e){}
-  return [];
+  return null;
 }
-function saveSeasons(){
-  try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(seasons)); }catch(e){}
+
+function saveLocal(){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify(players));
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(seasons));
+  }catch(e){}
+}
+
+function nowStr(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+
+    String(d.getDate()).padStart(2,'0')+' '+
+    String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 }
 
 function fallbackAvatar(name){
@@ -354,24 +374,15 @@ function fallbackAvatar(name){
   </svg>`;
   return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
 }
-function nowStr(){
-  const d=new Date();
-  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+
-    String(d.getDate()).padStart(2,'0')+' '+
-    String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-}
-function emptyStats(){ return { jamie:{wins:0,games:0}, coco:{wins:0,games:0}, vincent:{wins:0,games:0} }; }
-function emptyStreak(){ return { jamie:0, coco:0, vincent:0 }; }
 
-/* 赛季号独立计数器，删除历史不回退 */
 function ensureSeasonMeta(){
+  if(!Array.isArray(seasons)) seasons = [];
   if(!seasons._meta){
     seasons._meta={ seasonNo:1, startTime:nowStr(), stats:emptyStats(), streak:emptyStreak() };
   }
   if(typeof seasons._meta.seasonNo !== 'number'){
-    // 兼容旧数据：取历史里最大 S 号 + 1，最少 1
     let maxNo = 0;
-    (Array.isArray(seasons)?seasons:[]).forEach(s=>{
+    seasons.forEach(s=>{
       const m = /^S(\d+)/.exec(s.name || '');
       if(m) maxNo = Math.max(maxNo, parseInt(m[1],10));
     });
@@ -380,7 +391,6 @@ function ensureSeasonMeta(){
   if(!seasons._meta.stats) seasons._meta.stats=emptyStats();
   if(!seasons._meta.streak) seasons._meta.streak=emptyStreak();
 }
-ensureSeasonMeta();
 
 function currentSeasonName(){
   return 'S' + seasons._meta.seasonNo;
@@ -467,6 +477,66 @@ function renderAll(){
   renderTop(sorted); renderList(sorted); renderPicker();
 }
 
+/* ================= 云端同步 ================= */
+function payload(){
+  return {
+    players,
+    seasons: Array.isArray(seasons) ? seasons : [],
+    meta: seasons._meta
+  };
+}
+function applyPayload(data){
+  if(!data) return false;
+  if(Array.isArray(data.players) && data.players.length === 3) players = data.players;
+  if(Array.isArray(data.seasons)) seasons = data.seasons;
+  if(data.meta) seasons._meta = data.meta;
+  ensureSeasonMeta();
+  return true;
+}
+async function cloudLoad(){
+  try{
+    const res = await fetch(API, { cache:'no-store' });
+    if(!res.ok) throw new Error('http ' + res.status);
+    const data = await res.json();
+    if(data && data.players){
+      applyPayload(data);
+      saveLocal();
+      renderAll();
+      return true;
+    }
+    return false;
+  }catch(e){
+    return false;
+  }
+}
+let syncing = false;
+async function cloudSave(){
+  if(syncing) return;
+  syncing = true;
+  saveLocal();
+  try{
+    await fetch(API, {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify(payload())
+    });
+    showSyncTip('已同步到云端');
+  }catch(e){
+    showSyncTip('云端同步失败，已存本地');
+  }finally{
+    syncing = false;
+  }
+}
+function showSyncTip(msg){
+  const el = document.getElementById('sync-tip');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showSyncTip._t);
+  showSyncTip._t = setTimeout(()=>el.classList.remove('show'), 1500);
+}
+
+/* ================= 记录本局 ================= */
 function recordGame(){
   if(chosen.some(x=>x===null)) return;
   const meta=seasons._meta;
@@ -491,19 +561,24 @@ function recordGame(){
     if(idx===0 && streakHit) p.pts+=1;
   });
 
-  savePlayers(); saveSeasons();
   chosen=[null,null,null];
   renderAll();
+  cloudSave();
   toast(streakHit?`已记录：第1 +4（连胜 ${winnerStreak} 把）`:'已记录：第1 +3 / 第2 +2 / 第3 +1');
 }
 document.getElementById('recordBtn').addEventListener('click',recordGame);
 document.getElementById('clearBtn').addEventListener('click',()=>{ chosen=[null,null,null]; renderPicker(); });
 document.getElementById('resetBtn').addEventListener('click',()=>{
   if(!confirm('重置为默认积分 52/41/35？')) return;
-  players=defaultPlayers(); savePlayers(); chosen=[null,null,null]; renderAll(); toast('已重置');
+  players=defaultPlayers();
+  seasons._meta.streak=emptyStreak();
+  chosen=[null,null,null];
+  renderAll();
+  cloudSave();
+  toast('已重置');
 });
 
-/* 新赛季：只把 seasonNo +1，删历史不影响 */
+/* ================= 新赛季 ================= */
 document.getElementById('newSeasonBtn').addEventListener('click',()=>{
   const meta=seasons._meta;
   const curName=currentSeasonName();
@@ -527,12 +602,15 @@ document.getElementById('newSeasonBtn').addEventListener('click',()=>{
     stats: emptyStats(),
     streak: emptyStreak()
   };
-  saveSeasons();
-  players=players.map(p=>Object.assign({},p,{pts:0})); savePlayers();
-  chosen=[null,null,null]; renderAll();
+
+  players=players.map(p=>Object.assign({},p,{pts:0}));
+  chosen=[null,null,null];
+  renderAll();
+  cloudSave();
   toast(`已保存 ${curName}，开启 ${nextName}`);
 });
 
+/* ================= 历史页 ================= */
 function renderHistory(){
   const box=document.getElementById('historyList'); box.innerHTML='';
   const list=Array.isArray(seasons)?seasons:[];
@@ -563,37 +641,5 @@ function renderHistory(){
       <button class="season-del" type="button">删除这个赛季</button>`;
     card.querySelector('.season-del').addEventListener('click',()=>{
       if(!confirm(`确定删除 ${s.name} 赛季的记录？此操作不可恢复。`)) return;
-      seasons.splice(sIndex,1); saveSeasons(); renderHistory(); toast(`已删除 ${s.name}`);
-    });
-    box.appendChild(card);
-  });
-}
-
-document.getElementById('historyEntry').addEventListener('click',()=>{
-  renderHistory(); document.getElementById('historyPage').classList.add('show');
-});
-document.getElementById('backBtn').addEventListener('click',()=>{
-  document.getElementById('historyPage').classList.remove('show');
-});
-
-function fitStage(){
-  const stage=document.getElementById('stage');
-  const vw=Math.min(window.innerWidth,390), scale=vw/390;
-  stage.style.transform=`scale(${scale})`;
-  document.querySelector('.stage-outer').style.height=(stage.offsetHeight*scale)+'px';
-}
-window.addEventListener('resize',fitStage);
-window.addEventListener('load',fitStage);
-
-function toast(msg){
-  const el=document.getElementById('toast');
-  el.textContent=msg; el.classList.add('show');
-  clearTimeout(toast._t);
-  toast._t=setTimeout(()=>el.classList.remove('show'),2000);
-}
-
-renderAll();
-fitStage();
-</script>
-</body>
-</html>
+      seasons.splice(sIndex,1);
+      renderHistory();
