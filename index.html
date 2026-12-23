@@ -404,4 +404,54 @@ function renderHistory(){
       renderHistory();cloudSave();
       toast(`已删除 ${s.name}`);
     });
-    box
+    box.appendChild(card);
+  });
+}
+document.getElementById('historyEntry').addEventListener('click',()=>{renderHistory();document.getElementById('historyPage').classList.add('show')});
+document.getElementById('backBtn').addEventListener('click',()=>{document.getElementById('historyPage').classList.remove('show')});
+
+/* ===== 背景兜底 ===== */
+function setupBackgroundFallback(){
+  const bg=document.getElementById('bgImg');
+  const fallbackText=document.getElementById('bgFallbackText');
+  if(!bg) return;
+
+  bg.addEventListener('error', ()=>{
+    bg.style.display='none';
+    if(fallbackText) fallbackText.style.display='block';
+    fitStage();
+  });
+  bg.addEventListener('load', ()=>{
+    bg.style.display='block';
+    if(fallbackText) fallbackText.style.display='none';
+    fitStage();
+  });
+}
+
+function fitStage(){
+  const stage=document.getElementById('stage');
+  const vw=Math.min(window.innerWidth,390),scale=vw/390;
+  stage.style.transform=`scale(${scale})`;
+  document.querySelector('.stage-outer').style.height=(stage.offsetHeight*scale)+'px';
+}
+window.addEventListener('resize',fitStage);
+window.addEventListener('load',()=>{
+  setupBackgroundFallback();
+  fitStage();
+});
+
+function toast(msg){
+  const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');
+  clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),2000);
+}
+
+(async()=>{
+  renderAll();
+  setupBackgroundFallback();
+  await cloudLoad();
+  renderAll();
+  fitStage();
+})();
+</script>
+</body>
+</html>
