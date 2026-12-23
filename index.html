@@ -10,19 +10,62 @@
   body{display:flex;justify-content:center;min-height:100vh}
   .stage-outer{width:100%;display:flex;justify-content:center}
   .stage{width:390px;transform-origin:top center;background:#23155b;position:relative;padding-bottom:20px}
-  .top-area{position:relative;width:390px;height:355px;overflow:hidden;background:#23155b}
-  .top-area .bg{position:absolute;left:0;top:0;width:390px;display:block;user-select:none;pointer-events:none}
+
+  /* 上半背景：加兜底渐变 */
+  .top-area{
+    position:relative;width:390px;height:355px;overflow:hidden;
+    background:
+      radial-gradient(180px 120px at 50% 20%, #ffcf6a 0%, transparent 60%),
+      linear-gradient(180deg,#4a8fe0 0%,#2e6fc4 45%,#5ec24a 100%);
+  }
+  .top-area .bg{
+    position:absolute;left:0;top:0;width:390px;display:block;
+    user-select:none;pointer-events:none;
+  }
+  .bg-fallback-text{
+    position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+    color:#fff7d6;font-size:11px;font-weight:800;
+    text-shadow:0 1px 3px rgba(0,0,0,.4);
+    display:none;pointer-events:none;z-index:1;
+  }
+
   .history-entry{position:absolute;right:10px;top:12px;z-index:8;background:linear-gradient(180deg,#fffbe8,#ffe3a3);border:2px solid rgb(253,194,63);border-radius:999px;padding:5px 10px;font-size:10px;font-weight:900;color:#5a2f00;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.35);font-family:inherit}
   .history-entry:active{transform:translateY(1px)}
-  .av{position:absolute;overflow:hidden;background:#f3e6d0;display:grid;place-items:center;border-radius:8px;z-index:3}
+
+  /* 头像框 */
+  .av{position:absolute;overflow:visible;background:transparent;display:grid;place-items:center;border-radius:8px;z-index:3}
+  .av .av-inner{
+    position:absolute;inset:0;overflow:hidden;border-radius:8px;background:#f3e6d0;
+  }
   .av img{width:100%;height:100%;object-fit:cover;display:block}
   .av-first{left:170px;top:149px;width:48px;height:48px}
   .av-second{left:64px;top:176px;width:41px;height:41px}
   .av-third{left:284px;top:175px;width:40px;height:40px}
+
+  /* 安慰表情：挂在头像右上角背后 */
+  .cry-emoji{
+    position:absolute;
+    right:-7px;
+    top:-9px;
+    font-size:16px;
+    line-height:1;
+    z-index:2;
+    filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));
+    pointer-events:none;
+    display:none;
+  }
+  .cry-emoji.show{display:block;animation:cryPop .35s ease}
+  @keyframes cryPop{
+    0%{transform:scale(.4);opacity:0}
+    70%{transform:scale(1.18);opacity:1}
+    100%{transform:scale(1);opacity:1}
+  }
+
   .nm{position:absolute;transform:translate(-50%,-50%);font-weight:900;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.8);pointer-events:none;z-index:4}
   .nm-first{left:192px;top:252px;font-size:12px;color:#5a2f00}
   .nm-second{left:79px;top:264px;font-size:10px;color:#2f5a84}
   .nm-third{left:309px;top:264px;font-size:10px;color:#7a3d00}
+
   .rank-list{width:390px;background:#23155b;padding:6px 8px 6px;display:flex;flex-direction:column;gap:10px}
   .row{position:relative;height:62px;border-radius:13px;background:linear-gradient(180deg,#fffdf7,#ffefdc);box-shadow:0 3px 0 #d9b99a,0 6px 12px rgba(0,0,0,.22),inset 0 1px 0 #fff;display:flex;align-items:center}
   .row .ribbon{position:absolute;left:14px;top:0;width:13px;height:24px;border-radius:0 0 6px 6px}
@@ -44,6 +87,7 @@
   .row .score .val{font-size:19px;font-weight:900;color:#000;line-height:1.1;margin-top:1px}
   .row .skill-box{position:absolute;right:78px;top:50%;transform:translateY(-50%);width:64px;height:40px;background:rgb(82,219,6);border:1.5px solid #2e7d00;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:2px 4px;text-align:center}
   .row .skill-box .sk-val{font-size:10px;color:rgb(50,44,38);font-weight:900;line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
   .record-card{margin:10px 8px 0;background:linear-gradient(180deg,rgb(84,26,218) 0%,rgb(69,13,197) 55%,rgb(52,8,158) 100%);border:3px solid rgb(253,194,63);border-radius:16px;padding:12px 10px 11px;box-shadow:0 6px 18px rgba(0,0,0,.42),inset 0 2px 0 rgba(255,255,255,.18),inset 0 -8px 12px rgba(0,0,0,.25)}
   .record-title{font-size:12.5px;font-weight:900;color:#ffe07a;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;text-shadow:0 1px 2px rgba(0,0,0,.45)}
   .record-title span{font-size:9px;color:#cdbcff;font-weight:600}
@@ -62,6 +106,7 @@
   .btn-ghost{padding:10px 8px;border-radius:10px;border:1.5px solid rgba(253,194,63,.65);background:rgba(255,255,255,.1);color:#ffe9a6;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
   .btn-ghost:active{background:rgba(255,255,255,.18)}
   .btn-newseason{border-color:#ff9f1c;color:#ffe0b3;background:rgba(255,120,20,.22)}
+
   .history-page{position:fixed;inset:0;background:#1a1044;z-index:80;display:none;flex-direction:column;align-items:center;padding:18px 14px 30px;overflow-y:auto}
   .history-page.show{display:flex}
   .history-inner{width:100%;max-width:390px}
@@ -89,17 +134,34 @@
 <body>
 <div class="stage-outer">
   <div class="stage" id="stage">
-    <div class="top-area">
-      <img class="bg" src="上部背景.jpg" alt="背景">
+
+    <div class="top-area" id="topArea">
+      <img class="bg" id="bgImg" src="bg-top.jpg" alt="背景">
+      <div class="bg-fallback-text" id="bgFallbackText">背景图未加载</div>
+
       <button class="history-entry" id="historyEntry">赛季历史</button>
-      <div class="av av-second"><img id="avSecond" src="coco.jpg" alt="Coco"></div>
-      <div class="av av-first"><img id="avFirst" src="jamie.jpg" alt="Jamie"></div>
-      <div class="av av-third"><img id="avThird" src="vincent.jpg" alt="Vincent"></div>
+
+      <!-- 头像（每个框里放 av-inner 保证圆角裁切，外面可挂安慰表情） -->
+      <div class="av av-second">
+        <div class="av-inner"><img id="avSecond" src="coco.jpg" alt="Coco"></div>
+        <span class="cry-emoji" id="cry-coco">😭</span>
+      </div>
+      <div class="av av-first">
+        <div class="av-inner"><img id="avFirst" src="jamie.jpg" alt="Jamie"></div>
+        <span class="cry-emoji" id="cry-jamie">😭</span>
+      </div>
+      <div class="av av-third">
+        <div class="av-inner"><img id="avThird" src="vincent.jpg" alt="Vincent"></div>
+        <span class="cry-emoji" id="cry-vincent">😭</span>
+      </div>
+
       <div class="nm nm-second" id="nmSecond">Coco</div>
       <div class="nm nm-first" id="nmFirst">Jamie</div>
       <div class="nm nm-third" id="nmThird">Vincent</div>
     </div>
+
     <div class="rank-list" id="rankList"></div>
+
     <div class="record-card">
       <div class="record-title">本局记录本 <span>点下方名字，按顺序自动排 1→2→3</span></div>
       <div class="picked-slots" id="pickedSlots">
@@ -115,8 +177,10 @@
         <button class="btn-ghost btn-newseason" id="newSeasonBtn">新赛季</button>
       </div>
     </div>
+
   </div>
 </div>
+
 <div class="history-page" id="historyPage">
   <div class="history-inner">
     <div class="history-head">
@@ -126,7 +190,9 @@
     <div id="historyList"></div>
   </div>
 </div>
+
 <div id="toast"></div>
+
 <script>
 const API='https://zsy-api.vhenhui.workers.dev/data';
 const TIERS=[
@@ -142,9 +208,11 @@ const TIERS=[
 function getTier(p){let t=TIERS[0];for(const x of TIERS)if(p>=x.min)t=x;return t}
 function getNextTier(p){for(const x of TIERS)if(p<x.min)return x;return null}
 const STREAK_TARGET=3;
+
 let players=defaultPlayers();
 let seasons=[];
 let chosen=[null,null,null];
+
 function defaultPlayers(){
   return[
     {id:'jamie',name:'Jamie',pts:52,avatar:'jamie.jpg'},
@@ -161,7 +229,7 @@ function normalize(){
   if(!Array.isArray(players)||players.length!==3) players=defaultPlayers();
   if(!Array.isArray(seasons)) seasons=[];
   if(!seasons._meta){
-    seasons._meta={seasonNo:1,startTime:nowStr(),stats:emptyStats(),streak:emptyStreak()};
+    seasons._meta={seasonNo:1,startTime:nowStr(),stats:emptyStats(),streak:emptyStreak(),lastLoser:null};
   }
   if(typeof seasons._meta.seasonNo!=='number'){
     let maxNo=0;
@@ -170,6 +238,7 @@ function normalize(){
   }
   if(!seasons._meta.stats) seasons._meta.stats=emptyStats();
   if(!seasons._meta.streak) seasons._meta.streak=emptyStreak();
+  if(typeof seasons._meta.lastLoser!=='string') seasons._meta.lastLoser=null;
   ['jamie','coco','vincent'].forEach(id=>{
     if(!seasons._meta.stats[id]) seasons._meta.stats[id]={wins:0,games:0};
     if(typeof seasons._meta.streak[id]!=='number') seasons._meta.streak[id]=0;
@@ -177,18 +246,27 @@ function normalize(){
 }
 function saveLocal(){try{localStorage.setItem('zsy-players-v12',JSON.stringify(players));localStorage.setItem('zsy-seasons-v4',JSON.stringify(seasons))}catch(e){}}
 
+/* ===== 渲染顶部：头像、名字、安慰表情 ===== */
 function renderTop(a){
   const[f,s,t]=a;
   setTopImg('avFirst',f);setTopImg('avSecond',s);setTopImg('avThird',t);
   document.getElementById('nmFirst').textContent=f.name;
   document.getElementById('nmSecond').textContent=s.name;
   document.getElementById('nmThird').textContent=t.name;
+
+  // 安慰表情：上一局第3名
+  const lastLoser=seasons._meta.lastLoser;
+  ['jamie','coco','vincent'].forEach(id=>{
+    const el=document.getElementById('cry-'+id);
+    if(el) el.classList.toggle('show', id===lastLoser);
+  });
 }
 function setTopImg(id,p){
   const img=document.getElementById(id);
   img.onerror=function(){this.onerror=null;this.src=fallbackAvatar(p.name)};
   img.src=p.avatar;img.alt=p.name;
 }
+
 function renderList(a){
   const box=document.getElementById('rankList');box.innerHTML='';
   const meta=seasons._meta;
@@ -207,6 +285,7 @@ function renderList(a){
     box.appendChild(row);
   });
 }
+
 function renderPicker(){
   const slots=document.querySelectorAll('#pickedSlots .slot');
   slots.forEach((slot,idx)=>{
@@ -232,6 +311,7 @@ function renderPicker(){
   });
   document.getElementById('recordBtn').disabled=chosen.some(x=>x===null);
 }
+
 function renderAll(){
   normalize();
   const sorted=players.slice().sort((a,b)=>b.pts-a.pts);
@@ -268,19 +348,26 @@ async function cloudSave(){
 function recordGame(){
   if(chosen.some(x=>x===null))return;
   normalize();
-  const meta=seasons._meta,winnerId=chosen[0];
+  const meta=seasons._meta,winnerId=chosen[0],loserId=chosen[2];
+
+  // 记录本局第3名，用于顶部安慰表情
+  meta.lastLoser=loserId;
+
   players.forEach(p=>{if(p.id===winnerId)meta.streak[p.id]=(meta.streak[p.id]||0)+1;else meta.streak[p.id]=0});
   const winnerStreak=meta.streak[winnerId]||0;
   const streakHit=winnerStreak>=STREAK_TARGET;
+
   players.forEach(p=>{const st=meta.stats[p.id];if(st)st.games+=1});
   const winner=players.find(p=>p.id===winnerId);
   if(winner){const st=meta.stats[winner.id];if(st)st.wins+=1}
+
   const gains=[3,2,1];
   chosen.forEach((pid,idx)=>{
     const p=players.find(x=>x.id===pid);if(!p)return;
     p.pts+=gains[idx];
     if(idx===0&&streakHit)p.pts+=1;
   });
+
   chosen=[null,null,null];
   renderAll();cloudSave();
   toast(streakHit?`已记录：第1 +4（连胜 ${winnerStreak} 把）`:'已记录：第1 +3 / 第2 +2 / 第3 +1');
@@ -292,9 +379,11 @@ document.getElementById('resetBtn').addEventListener('click',()=>{
   players=defaultPlayers();
   normalize();
   seasons._meta.streak=emptyStreak();
+  seasons._meta.lastLoser=null;
   chosen=[null,null,null];
   renderAll();cloudSave();
 });
+
 document.getElementById('newSeasonBtn').addEventListener('click',()=>{
   normalize();
   const meta=seasons._meta;
@@ -310,12 +399,13 @@ document.getElementById('newSeasonBtn').addEventListener('click',()=>{
   const arrPart=Array.isArray(seasons)?seasons:[];
   arrPart.unshift({name:curName,startTime:meta.startTime,endTime,players:recordPlayers});
   seasons=arrPart;
-  seasons._meta={seasonNo:meta.seasonNo+1,startTime:endTime,stats:emptyStats(),streak:emptyStreak()};
+  seasons._meta={seasonNo:meta.seasonNo+1,startTime:endTime,stats:emptyStats(),streak:emptyStreak(),lastLoser:null};
   players=players.map(p=>Object.assign({},p,{pts:0}));
   chosen=[null,null,null];
   renderAll();cloudSave();
   toast(`已保存 ${curName}，开启 ${nextName}`);
 });
+
 function renderHistory(){
   const box=document.getElementById('historyList');box.innerHTML='';
   const list=Array.isArray(seasons)?seasons:[];
@@ -343,6 +433,34 @@ function renderHistory(){
 }
 document.getElementById('historyEntry').addEventListener('click',()=>{renderHistory();document.getElementById('historyPage').classList.add('show')});
 document.getElementById('backBtn').addEventListener('click',()=>{document.getElementById('historyPage').classList.remove('show')});
+
+/* ===== 背景图兜底 ===== */
+function setupBackgroundFallback(){
+  const bg=document.getElementById('bgImg');
+  const fallbackText=document.getElementById('bgFallbackText');
+  if(!bg) return;
+
+  function bgFailed(){
+    bg.style.display='none';
+    if(fallbackText) fallbackText.style.display='block';
+    fitStage();
+  }
+  function bgLoaded(){
+    bg.style.display='block';
+    if(fallbackText) fallbackText.style.display='none';
+    fitStage();
+  }
+
+  bg.addEventListener('error', bgFailed);
+  bg.addEventListener('load', bgLoaded);
+
+  // 如果已经加载完成/失败
+  if(bg.complete){
+    if(bg.naturalWidth===0) bgFailed();
+    else bgLoaded();
+  }
+}
+
 function fitStage(){
   const stage=document.getElementById('stage');
   const vw=Math.min(window.innerWidth,390),scale=vw/390;
@@ -350,13 +468,19 @@ function fitStage(){
   document.querySelector('.stage-outer').style.height=(stage.offsetHeight*scale)+'px';
 }
 window.addEventListener('resize',fitStage);
-window.addEventListener('load',fitStage);
+window.addEventListener('load',()=>{
+  setupBackgroundFallback();
+  fitStage();
+});
+
 function toast(msg){
   const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');
   clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),2000);
 }
+
 (async()=>{
   renderAll();
+  setupBackgroundFallback();
   await cloudLoad();
   renderAll();
   fitStage();
